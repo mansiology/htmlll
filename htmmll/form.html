@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Portal</title>
+
+<!-- Pencil Style Font -->
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#dbeafe,#f0f9ff);
+    font-family:'Poppins',sans-serif;
+}
+
+/* UNIVERSITY HEADER */
+.portal-header{
+    position:absolute;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    font-weight:600;
+    font-size:22px;
+    letter-spacing:1px;
+}
+
+/* BOOK CONTAINER */
+.book{
+    width:700px;
+    height:450px;
+    perspective:1500px;
+    position:relative;
+}
+
+/* BOOK COVER */
+.cover{
+    width:100%;
+    height:100%;
+    background:#1e3a8a;
+    color:white;
+    position:absolute;
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    font-weight:600;
+    cursor:pointer;
+    transform-origin:left;
+    transition:transform 1s ease;
+    z-index:2;
+}
+
+.book.open .cover{
+    transform:rotateY(-160deg);
+}
+
+/* BOOK PAGE */
+.page{
+    width:100%;
+    height:100%;
+    background:#fffdf7;
+    border-radius:10px;
+    padding:40px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+    position:absolute;
+    z-index:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+/* Pencil style headings */
+.page h2{
+    font-family:'Patrick Hand',cursive;
+    font-size:28px;
+    margin-bottom:25px;
+}
+
+/* Form */
+.input-group{
+    margin-bottom:18px;
+}
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    border:2px solid #cbd5e1;
+    border-radius:8px;
+    font-family:'Patrick Hand',cursive;
+    font-size:16px;
+    background:#fffefc;
+    transition:0.3s;
+}
+
+input:focus, textarea:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 10px rgba(37,99,235,0.4);
+    outline:none;
+}
+
+textarea{
+    resize:none;
+    height:80px;
+}
+
+/* Button */
+button{
+    margin-top:10px;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1e40af;
+}
+
+/* Success */
+.success{
+    margin-top:15px;
+    color:green;
+    font-family:'Patrick Hand',cursive;
+    display:none;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .book{
+        width:90%;
+        height:420px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="portal-header">🎓 National University Student Portal</div>
+
+<div class="book" id="book">
+
+    <div class="cover" onclick="openBook()">
+        Click to Open Student Registration 📘
+    </div>
+
+    <div class="page">
+        <h2>Student Registration Form</h2>
+
+        <div class="input-group">
+            <input type="email" id="email" placeholder="Email Address">
+        </div>
+
+        <div class="input-group">
+            <input type="tel" id="mobile" placeholder="Mobile Number">
+        </div>
+
+        <div class="input-group">
+            <textarea id="details" placeholder="Course / Year / Department"></textarea>
+        </div>
+
+        <button onclick="submitForm()">Submit</button>
+
+        <div class="success" id="successMsg">
+            🎉 Registration Successful!
+        </div>
+    </div>
+
+</div>
+
+<script>
+function openBook(){
+    document.getElementById("book").classList.add("open");
+}
+
+/* Validation */
+function submitForm(){
+    let email=document.getElementById("email").value.trim();
+    let mobile=document.getElementById("mobile").value.trim();
+    let success=document.getElementById("successMsg");
+
+    let emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let mobilePattern=/^[6-9]\d{9}$/;
+
+    if(!emailPattern.test(email)){
+        alert("Enter valid email ✏️");
+        return;
+    }
+
+    if(!mobilePattern.test(mobile)){
+        alert("Enter valid 10-digit Indian mobile 📱");
+        return;
+    }
+
+    success.style.display="block";
+}
+</script>
+
+</body>
+</html>

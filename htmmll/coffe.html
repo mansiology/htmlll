@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvet Brew | Glass Edition ☕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#2b1e1e,#3d2b2b);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    position:fixed;
+    width:100%;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.05);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    z-index:1000;
+}
+
+nav h1{
+    font-family:'Playfair Display', serif;
+}
+
+.cart-btn{
+    background:rgba(255,255,255,0.1);
+    padding:8px 15px;
+    border-radius:20px;
+    cursor:pointer;
+    backdrop-filter:blur(10px);
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h2{
+    font-size:55px;
+    font-family:'Playfair Display', serif;
+}
+
+/* MENU */
+.menu{
+    padding:120px 8% 80px;
+}
+
+.menu h2{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:40px;
+    font-family:'Playfair Display', serif;
+}
+
+.menu-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border-radius:20px;
+    padding:20px;
+    border:1px solid rgba(255,255,255,0.1);
+    transition:0.4s;
+    text-align:center;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+.price{
+    margin:10px 0;
+    color:#ffd6a5;
+    font-weight:bold;
+}
+
+button{
+    background:#ffd6a5;
+    border:none;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* CART PANEL */
+.cart-panel{
+    position:fixed;
+    right:-400px;
+    top:0;
+    width:350px;
+    height:100vh;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(20px);
+    border-left:1px solid rgba(255,255,255,0.2);
+    padding:30px;
+    transition:0.4s;
+    z-index:2000;
+}
+
+.cart-panel.active{
+    right:0;
+}
+
+.checkout{
+    margin-top:20px;
+    width:100%;
+}
+
+/* CHECKOUT MODAL */
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:0.4s;
+}
+
+.modal.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.modal-content{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(25px);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    animation:pop 0.4s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(0.7);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+.close{
+    margin-top:20px;
+    background:#ff8fa3;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .hero h2{
+        font-size:38px;
+    }
+}
+
+.desc{
+    font-size:14px;
+    color:rgba(255,255,255,0.8);
+    margin:10px 0;
+    line-height:1.5;
+}
+
+/* TABS */
+.tabs{
+    text-align:center;
+    margin-bottom:30px;
+}
+.tabs button{
+    margin:5px;
+    padding:8px 15px;
+    border:none;
+    border-radius:20px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    color:white;
+    cursor:pointer;
+}
+.tabs button.active{
+    background:#ffd6a5;
+    color:black;
+}
+
+/* CARD CONTENT FADE IN */
+.card-content{
+    opacity:0;
+    transform:translateY(15px);
+    transition:0.6s ease;
+}
+.card:hover .card-content{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* RATING */
+.rating{
+    color:#ffd166;
+    font-weight:bold;
+    margin:5px 0;
+}
+
+/* QUANTITY SELECTOR */
+.qty{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin:10px 0;
+}
+.qty button{
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    border:none;
+    background:#ffd6a5;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* STEAM EFFECT */
+.steam{
+    position:absolute;
+    width:20px;
+    height:40px;
+    background:rgba(255,255,255,0.3);
+    border-radius:50%;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    animation:steam 3s infinite ease-in-out;
+}
+@keyframes steam{
+    0%{opacity:0; transform:translate(-50%,0) scale(1);}
+    50%{opacity:0.6;}
+    100%{opacity:0; transform:translate(-50%,-40px) scale(1.2);}
+}
+/* HERO SECTION */
+.hero{
+    position:relative;
+    height:100vh;
+    background:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085') center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* Canvas Background */
+#coffeeCanvas{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+}
+
+/* Floating Glass Card */
+.floating-card{
+    position:relative;
+    padding:40px 60px;
+    text-align:center;
+    border-radius:25px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.2);
+    color:white;
+    animation:float 4s ease-in-out infinite;
+}
+
+.floating-card h2{
+    font-size:45px;
+    font-family:'Playfair Display', serif;
+}
+
+.floating-card p{
+    margin:15px 0;
+    opacity:0.9;
+}
+
+.floating-card button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ffd6a5;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* Floating Animation */
+@keyframes float{
+    0%,100%{transform:translateY(0px);}
+    50%{transform:translateY(-15px);}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h1>Velvet Brew ☕</h1>
+    <div class="cart-btn" onclick="toggleCart()">🛒 (<span id="count">0</span>)</div>
+</nav>
+
+<section class="hero">
+
+    <!-- Animated Canvas Background -->
+    <canvas id="coffeeCanvas"></canvas>
+
+    <!-- Floating Glass Card -->
+    <div class="floating-card">
+        <h2>Velvet Brew Café</h2>
+        <p>Crafted Moments. Brewed Luxury.</p>
+        <button onclick="toggleCart()">Order Now ☕</button>
+    </div>
+
+</section>
+
+<section class="menu">
+    <section class="menu">
+        <section class="menu">
+    <h2>Our Signature Menu</h2>
+
+    <!-- CATEGORY TABS -->
+    <div class="tabs">
+        <button onclick="filterMenu('all')" class="active">All</button>
+        <button onclick="filterMenu('hot')">Hot</button>
+        <button onclick="filterMenu('cold')">Cold</button>
+        <button onclick="filterMenu('dessert')">Desserts</button>
+    </div>
+
+    <div class="menu-container">
+
+        <!-- HOT COFFEE -->
+        <div class="card hot">
+            <div class="steam"></div>
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+            <div class="card-content">
+                <h3>Espresso</h3>
+                <p class="rating">4.8 ★</p>
+                <p class="desc">Strong, bold and rich single-shot brew with deep crema flavor.</p>
+                <p class="price">₹120</p>
+
+                <div class="qty">
+                    <button onclick="changeQty(this,-1)">−</button>
+                    <span class="quantity">1</span>
+                    <button onclick="changeQty(this,1)">+</button>
+                </div>
+
+                <button onclick="addToCartWithQty(this,'Espresso',120)">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- COLD -->
+        <div class="card cold">
+            <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096">
+            <div class="card-content">
+                <h3>Cold Brew</h3>
+                <p class="rating">4.7 ★</p>
+                <p class="desc">18-hour slow steeped smooth & refreshing chilled coffee.</p>
+                <p class="price">₹200</p>
+
+                <div class="qty">
+                    <button onclick="changeQty(this,-1)">−</button>
+                    <span class="quantity">1</span>
+                    <button onclick="changeQty(this,1)">+</button>
+                </div>
+
+                <button onclick="addToCartWithQty(this,'Cold Brew',200)">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- DESSERT -->
+        <div class="card dessert">
+            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b">
+            <div class="card-content">
+                <h3>Chocolate Muffin</h3>
+                <p class="rating">4.9 ★</p>
+                <p class="desc">Moist, rich chocolate muffin baked fresh every morning.</p>
+                <p class="price">₹150</p>
+
+                <div class="qty">
+                    <button onclick="changeQty(this,-1)">−</button>
+                    <span class="quantity">1</span>
+                    <button onclick="changeQty(this,1)">+</button>
+                </div>
+
+                <button onclick="addToCartWithQty(this,'Chocolate Muffin',150)">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+    
+
+        <!-- COLD BREW -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096">
+            <h3>Cold Brew</h3>
+            <p class="desc">Slow-steeped for 18 hours. Smooth, low acidity, and refreshingly bold.</p>
+            <p class="price">₹200</p>
+            <button onclick="addToCart('Cold Brew',200)">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+    </div>
+</section>
+
+<div class="cart-panel" id="cartPanel">
+    <h3>Your Cart</h3>
+    <div id="cartItems"></div>
+    <p>Total: ₹<span id="total">0</span></p>
+    <button class="checkout" onclick="openModal()">Proceed to Checkout</button>
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2>🎉 Order Placed!</h2>
+        <p>Your coffee is being brewed ☕</p>
+        <button class="close" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+let cart=[];
+let total=0;
+
+function addToCart(name,price){
+    cart.push({name,price});
+    total+=price;
+    updateCart();
+}
+
+function updateCart(){
+    document.getElementById("count").innerText=cart.length;
+    document.getElementById("total").innerText=total;
+    let items="";
+    cart.forEach(item=>{
+        items+=`<p>${item.name} - ₹${item.price}</p>`;
+    });
+    document.getElementById("cartItems").innerHTML=items;
+}
+
+function toggleCart(){
+    document.getElementById("cartPanel").classList.toggle("active");
+}
+
+function openModal(){
+    if(cart.length===0){
+        alert("Your cart is empty ☕");
+        return;
+    }
+    document.getElementById("modal").classList.add("active");
+}
+
+function closeModal(){
+    document.getElementById("modal").classList.remove("active");
+    cart=[];
+    total=0;
+    updateCart();
+}
+
+/* CATEGORY FILTER */
+function filterMenu(category){
+    let cards=document.querySelectorAll(".card");
+    let buttons=document.querySelectorAll(".tabs button");
+
+    buttons.forEach(btn=>btn.classList.remove("active"));
+    event.target.classList.add("active");
+
+    cards.forEach(card=>{
+        if(category==="all"){
+            card.style.display="block";
+        }else{
+            card.style.display=card.classList.contains(category)?"block":"none";
+        }
+    });
+}
+
+/* QUANTITY CHANGE */
+function changeQty(button,change){
+    let qtySpan=button.parentElement.querySelector(".quantity");
+    let qty=parseInt(qtySpan.innerText);
+    qty+=change;
+    if(qty<1) qty=1;
+    qtySpan.innerText=qty;
+}
+
+/* ADD TO CART WITH QUANTITY */
+function addToCartWithQty(button,name,price){
+    let qty=parseInt(button.parentElement.querySelector(".quantity").innerText);
+    total+=price*qty;
+    cart.push({name,price,qty});
+    updateCart();
+}
+const canvas = document.getElementById("coffeeCanvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<60;i++){
+    particles.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        radius: Math.random()*3 + 1,
+        speedY: Math.random()*0.5 + 0.2
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="rgba(255,255,255,0.2)";
+
+    particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+        ctx.fill();
+
+        p.y -= p.speedY;
+
+        if(p.y < 0){
+            p.y = canvas.height;
+            p.x = Math.random()*canvas.width;
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize",()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
